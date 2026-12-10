@@ -1,0 +1,423 @@
+/*
+Theme Name: Svartån Paddling
+Theme URI: https://example.com/svartan-paddling
+Author: Alfons
+Description: Fristående tema för det fiktiva kajakföretaget Svartån Paddling. Innehåller sidmallar, nyheter, produkter, medarbetare och widget-ytor.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: svartan
+*/
+
+:root {
+	--djup: #0f3b46;
+	--is: #e9f2f3;
+	--gul: #ffc933;
+	--bla: #4f7a85;
+	--svart: #12232a;
+	--vit: #fff;
+	--max: 68rem;
+}
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	font:
+		1.0625rem/1.65 system-ui,
+		-apple-system,
+		"Segoe UI",
+		Roboto,
+		sans-serif;
+	color: var(--svart);
+	background: var(--vit);
+}
+h1,
+h2,
+h3 {
+	font-family: Georgia, "Times New Roman", serif;
+	line-height: 1.2;
+	color: var(--djup);
+	margin: 0 0 0.6em;
+}
+h1 {
+	font-size: clamp(2rem, 5vw, 3.4rem);
+}
+h2 {
+	font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+h3 {
+	font-size: 1.25rem;
+}
+p {
+	margin: 0 0 1em;
+	max-width: 65ch;
+}
+a {
+	color: var(--djup);
+}
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+:focus-visible {
+	outline: 3px solid var(--gul);
+	outline-offset: 3px;
+}
+.wrap {
+	width: min(100% - 2rem, var(--max));
+	margin-inline: auto;
+}
+.skip {
+	position: absolute;
+	left: -999px;
+}
+.skip:focus {
+	left: 1rem;
+	top: 1rem;
+	background: var(--gul);
+	padding: 0.5rem 1rem;
+	z-index: 10;
+}
+.site-header {
+	background: var(--vit);
+	border-bottom: 4px solid var(--gul);
+	position: sticky;
+	top: 0;
+	z-index: 5;
+}
+.site-header .wrap {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 0.6rem;
+}
+.site-header img {
+	height: 2.6rem;
+	width: auto;
+}
+#huvudmeny ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 0.25rem;
+}
+#huvudmeny a {
+	display: block;
+	padding: 0.5rem 0.9rem;
+	text-decoration: none;
+	font-weight: 600;
+	color: var(--djup);
+	border-radius: 0.25rem;
+}
+#huvudmeny a:hover {
+	background: var(--is);
+}
+#huvudmeny .current-menu-item > a,
+#huvudmeny .current_page_item > a {
+	background: var(--djup);
+	color: var(--vit);
+}
+.menyknapp {
+	display: none;
+	background: var(--djup);
+	color: var(--vit);
+	border: 0;
+	padding: 0.55rem 0.9rem;
+	font: inherit;
+	font-weight: 600;
+	border-radius: 0.25rem;
+	cursor: pointer;
+}
+.hero {
+	background: var(--djup);
+	color: var(--vit);
+	padding-block: 3rem;
+}
+.hero .wrap {
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	gap: 2rem;
+	align-items: center;
+}
+.hero h1 {
+	color: var(--vit);
+}
+.hero p {
+	font-size: 1.2rem;
+}
+.hero img {
+	border-radius: 0.5rem;
+}
+.knapp {
+	display: inline-block;
+	background: var(--gul);
+	color: var(--svart);
+	font-weight: 700;
+	text-decoration: none;
+	padding: 0.8rem 1.5rem;
+	border: 0;
+	border-radius: 0.25rem;
+	font-size: 1rem;
+	cursor: pointer;
+}
+.knapp:hover {
+	background: #ffd75e;
+}
+.sida-rubrik {
+	background: var(--is);
+	padding-block: 2.5rem;
+	border-bottom: 1px solid #cfe3e6;
+}
+.sida-rubrik h1 {
+	margin: 0 0 0.3em;
+}
+.sida-rubrik p {
+	margin: 0;
+}
+section.block {
+	padding-block: 3rem;
+}
+section.block.ljus {
+	background: var(--is);
+}
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1.5rem;
+}
+.kort {
+	background: var(--vit);
+	border: 1px solid #cfe3e6;
+	border-radius: 0.5rem;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+.kort img {
+	width: 100%;
+	aspect-ratio: 3/2;
+	object-fit: cover;
+}
+.kort .innehall {
+	padding: 1.1rem 1.25rem 1.4rem;
+}
+.kort .pris {
+	font-weight: 700;
+	color: var(--djup);
+	font-size: 1.15rem;
+}
+.datum {
+	color: var(--bla);
+	font-size: 0.9rem;
+	margin: 0 0 0.3em;
+}
+.person {
+	text-align: center;
+}
+.person img {
+	width: 9rem;
+	height: 9rem;
+	border-radius: 50%;
+	margin: 0 auto 1rem;
+}
+.person p {
+	margin-inline: auto;
+}
+.tva {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2.5rem;
+	align-items: start;
+}
+.wpcf7-form {
+	background: var(--is);
+	padding: 1.75rem;
+	border-radius: 0.5rem;
+	display: grid;
+	gap: 1.1rem;
+}
+label {
+	font-weight: 600;
+}
+input,
+select,
+textarea {
+	font: inherit;
+	padding: 0.7rem 0.8rem;
+	border: 2px solid var(--bla);
+	border-radius: 0.25rem;
+	background: var(--vit);
+	width: 100%;
+}
+input:focus,
+select:focus,
+textarea:focus {
+	border-color: var(--djup);
+	outline: 3px solid var(--gul);
+}
+textarea {
+	min-height: 9rem;
+	resize: vertical;
+}
+.site-footer {
+	background: var(--svart);
+	color: var(--is);
+	padding-block: 2.5rem;
+	margin-top: 0;
+}
+.site-footer .wrap {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 1.5rem;
+}
+.site-footer h2 {
+	color: var(--gul);
+	font-size: 1.1rem;
+}
+.site-footer a {
+	color: var(--is);
+}
+.site-footer p {
+	margin: 0 0 0.4em;
+}
+@media (max-width: 48rem) {
+	.menyknapp {
+		display: block;
+	}
+	#huvudmeny {
+		display: none;
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 100%;
+		background: var(--vit);
+		border-bottom: 4px solid var(--gul);
+	}
+	#huvudmeny.oppen {
+		display: block;
+	}
+	#huvudmeny ul {
+		flex-direction: column;
+		padding: 0.5rem 1rem 1rem;
+	}
+	.hero .wrap,
+	.tva {
+		grid-template-columns: 1fr;
+	}
+}
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.custom-logo-link img {
+	height: 2.6rem;
+	width: auto;
+}
+.smal {
+	max-width: 48rem;
+}
+.layout-sidebar {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 2.5rem;
+	align-items: start;
+}
+.sidebar .widget {
+	background: var(--is);
+	padding: 1.25rem;
+	border-radius: 0.5rem;
+	margin-bottom: 1.5rem;
+}
+.widget-title {
+	font-size: 1.15rem;
+}
+.sidebar ul,
+.footer-widgets ul {
+	padding-left: 1.2rem;
+	margin: 0;
+}
+.spalter-3 {
+	column-count: 3;
+	column-gap: 2.5rem;
+}
+.entry-content img {
+	border-radius: 0.5rem;
+}
+.entry-content .pris {
+	font-size: 1.4rem;
+}
+.alignleft {
+	float: left;
+	margin: 0 1.5rem 1rem 0;
+}
+.alignright {
+	float: right;
+	margin: 0 0 1rem 1.5rem;
+}
+.aligncenter {
+	margin-inline: auto;
+}
+.lasmer {
+	font-weight: 700;
+}
+.kort h3 {
+	margin-bottom: 0.3em;
+}
+.kort h3 a {
+	text-decoration: none;
+}
+.pagination {
+	margin-top: 2rem;
+}
+.pagination .nav-links {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+.pagination .page-numbers {
+	padding: 0.4rem 0.8rem;
+	border: 2px solid var(--djup);
+	border-radius: 0.25rem;
+	text-decoration: none;
+}
+.pagination .current {
+	background: var(--djup);
+	color: var(--vit);
+}
+.wpcf7-form p {
+	margin: 0 0 1rem;
+}
+.wpcf7-form .wpcf7-submit {
+	background: var(--gul);
+	color: var(--svart);
+	font-weight: 700;
+	padding: 0.8rem 1.5rem;
+	border: 0;
+	border-radius: 0.25rem;
+	cursor: pointer;
+	width: auto;
+}
+.wpcf7-not-valid-tip,
+.wpcf7-response-output {
+	font-size: 0.95rem;
+}
+@media (max-width: 48rem) {
+	.layout-sidebar {
+		grid-template-columns: 1fr;
+	}
+	.spalter-3 {
+		column-count: 1;
+	}
+}
