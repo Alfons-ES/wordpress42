@@ -3,10 +3,10 @@ https://labb2wordpress.infinityfreeapp.com/wp/
 inloggning:
 
 admin
-1234
+pass:1234
 
 redaktor
-1234
+pass:1234
 
 # Svartån Paddling – WordPress-tema
 
