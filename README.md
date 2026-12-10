@@ -1,3 +1,12 @@
+https://labb2wordpress.infinityfreeapp.com/wp/
+
+inlogg:
+admin
+1234
+
+redaktor
+1234
+
 # Svartån Paddling – WordPress-tema
 
 Fristående (inte child-) WordPress-tema för det fiktiva kajakföretaget Svartån Paddling.
