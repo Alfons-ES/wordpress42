@@ -1,6 +1,7 @@
 https://labb2wordpress.infinityfreeapp.com/wp/
 
-inlogg:
+inloggning:
+
 admin
 1234
 
